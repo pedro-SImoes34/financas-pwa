@@ -16,6 +16,9 @@ export async function addTransaction(data: NewTransaction): Promise<Transaction>
   return transaction
 }
 
-export function listTransactions(): Promise<Transaction[]> {
-  return db.transactions.orderBy('date').reverse().toArray()
+export async function listTransactions(): Promise<Transaction[]> {
+  const all = await db.transactions.toArray()
+  return all.sort(
+    (a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt,
+  )
 }
